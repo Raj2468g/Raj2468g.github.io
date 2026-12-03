@@ -12,22 +12,6 @@ document.querySelectorAll(".nav a").forEach(link => {
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Animate toolkit bars when the skills section enters the viewport.
-const skillSection = document.querySelector("#skills");
-if ("IntersectionObserver" in window && skillSection) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        document.querySelectorAll(".skill-track").forEach(track => track.classList.add("in-view"));
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.2 });
-  observer.observe(skillSection);
-} else {
-  document.querySelectorAll(".skill-track").forEach(track => track.classList.add("in-view"));
-}
-
 // Static GitHub Pages cannot receive form submissions without a backend.
 // Prepare an email in the visitor's mail application instead.
 const contactForm = document.getElementById("contact-form");
